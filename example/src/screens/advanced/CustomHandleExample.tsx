@@ -75,7 +75,7 @@ const CustomHandleExample = () => {
         snapPoints={snapPoints}
         handleComponent={Handle}
       >
-        <ContactList type="View" count={3} header={renderHeader} />
+        <ContactList type="FlatList" count={10} header={renderHeader} />
       </BottomSheet>
     </View>
   );
