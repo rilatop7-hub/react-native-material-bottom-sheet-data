@@ -1,9 +1,9 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 import { View, StyleSheet } from 'react-native';
 import BottomSheet from '@gorhom/bottom-sheet';
-import Handle from '../../components/handle';
+import CustomHandle from '../../components/customHandle';
 import Button from '../../components/button';
-import ContactListContainer from '../../components/contactListContainer';
+import ContactList from '../../components/contactList';
 
 const CustomHandleExample = () => {
   // hooks
@@ -27,6 +27,10 @@ const CustomHandleExample = () => {
   }, []);
 
   // renders
+  const renderCustomHandle = useCallback(
+    props => <CustomHandle title="Custom Handle Example" {...props} />,
+    []
+  );
   return (
     <View style={styles.container}>
       <Button label="Snap To 450" onPress={() => handleSnapPress(2)} />
@@ -37,15 +41,10 @@ const CustomHandleExample = () => {
       <Button label="Close" onPress={handleClosePress} />
       <BottomSheet
         ref={bottomSheetRef}
-        index={1}
         snapPoints={snapPoints}
-        handleComponent={Handle}
+        handleComponent={renderCustomHandle}
       >
-        <ContactListContainer
-          count={10}
-          type="FlatList"
-          title="Custom Handle Example"
-        />
+        <ContactList count={10} type="FlatList" />
       </BottomSheet>
     </View>
   );
